@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Las tablas de multiplicar</title>
+    <style>
+        /* Estilos CSS para la aplicación */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+            /* Fondo SVG incrustado */
+            background-image: url("data:image/svg+xml;utf8,<svg width='100%' height='100%' viewBox='0 0 1000 1000' xmlns='http://www.w3.org/2000/svg'><defs><linearGradient id='softGradient' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='#e0f7fa'/><stop offset='100%' stop-color='#fffde7'/></linearGradient><filter id='shadow'><feDropShadow dx='2' dy='2' stdDeviation='2' flood-color='#000000' flood-opacity='0.2'/></filter></defs><rect width='100%' height='100%' fill='url(%23softGradient)'/><g transform='translate(150, 150) scale(0.6)'><path d='M 0 0 C 150 150, 150 250, 0 300 C -150 350, -250 250, -300 0 C -350 -150, -250 -250, 0 -300 C 150 -350, 250 -250, 300 0' fill='none' stroke='#FF5722' stroke-width='15'/><text x='300' y='0' font-family='Arial, sans-serif' font-size='70' font-weight='bold' fill='#FF5722' transform='rotate(-90, 300, 0)' filter='url(%23shadow)'>x</text></g><g transform='translate(800, 200) rotate(180) scale(0.7)'><path d='M 0 0 C 150 150, 150 250, 0 300 C -150 350, -250 250, -300 0 C -350 -150, -250 -250, 0 -300 C 150 -350, 250 -250, 300 0' fill='none' stroke='#4CAF50' stroke-width='12'/><text x='-300' y='0' font-family='Arial, sans-serif' font-size='70' font-weight='bold' fill='#4CAF50' transform='rotate(90, -300, 0)' filter='url(%23shadow)'>+</text></g><g transform='translate(250, 750) rotate(90) scale(0.5)'><path d='M 0 0 C 100 100, 100 150, 0 180 C -100 210, -150 150, -180 0 C -210 -100, -150 -150, 0 -180 C 100 -210, 150 -150, 180 0' fill='none' stroke='#2196F3' stroke-width='10'/><text x='180' y='0' font-family='Arial, sans-serif' font-size='60' font-weight='bold' fill='#2196F3' transform='rotate(-90, 180, 0)' filter='url(%23shadow)'>-</text></g><g transform='translate(850, 850) rotate(-90) scale(0.4)'><path d='M 0 0 C 80 80, 80 120, 0 150 C -80 180, -120 120, -150 0 C -180 -80, -120 -120, 0 -150 C 80 -180, 120 -120, 150 0' fill='none' stroke='#9C27B0' stroke-width='8'/><text x='150' y='0' font-family='Arial, sans-serif' font-size='50' font-weight='bold' fill='#9C27B0' transform='rotate(90, 150, 0)' filter='url(%23shadow)'>/</text></g><g class='kids'><g transform='translate(600, 250) scale(0.2)' filter='url(%23shadow)'><path d='M 0 100 Q 50 200, 100 100 Q 150 0, 100 -50 C 50 -100, 0 -100, -50 -50 Q -100 0, -50 50 Z' fill='#F48FB1'/><path d='M -25 -50 C -50 -100, 50 -100, 25 -50' fill='#FFC107'/><circle cx='0' cy='-50' r='25' fill='#FFECB3'/><circle cx='-10' cy='-60' r='3' fill='#000'/><circle cx='10' cy='-60' r='3' fill='#000'/><path d='M -15 -40 Q 0 -30, 15 -40' stroke='#000' stroke-width='2' fill='none'/></g><g transform='translate(300, 150) scale(0.2) rotate(-30)' filter='url(%23shadow)'><path d='M 0 100 Q 50 200, 100 100 Q 150 0, 100 -50 C 50 -100, 0 -100, -50 -50 Q -100 0, -50 50 Z' fill='#BBDEFB'/><path d='M -25 -50 C -50 -100, 50 -100, 25 -50' fill='#795548'/><circle cx='0' cy='-50' r='25' fill='#FFECB3'/><circle cx='-10' cy='-60' r='3' fill='#000'/><circle cx='10' cy='-60' r='3' fill='#000'/><path d='M -15 -40 Q 0 -30, 15 -40' stroke='#000' stroke-width='2' fill='none'/></g></g></svg>");
+            background-size: cover;
+            background-attachment: fixed;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #ffffff90;
+            backdrop-filter: blur(5px);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #444;
+        }
+        .description {
+            text-align: justify; /* Justifica el texto */
+            background-color: #e0b0ff; /* Color de fondo lila */
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .controls {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .controls button {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            color: #fff;
+        }
+        .shuffle-btn {
+            background-color: #ff9800;
+        }
+        .sort-btn {
+            background-color: #4caf50;
+        }
+        .tables-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .table-title {
+            text-align: center;
+            font-weight: bold;
+            background-color: #e0e0e0;
+        }
+        .correct {
+            background-color: #c8e6c9;
+        }
+        .incorrect {
+            background-color: #ffcdd2;
+        }
+        input {
+            width: 100%;
+            padding: 5px;
+            box-sizing: border-box;
+            text-align: center;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Las tablas de multiplicar<br><small>The multiplication tables</small></h1>
+    
+    <div class="description">
+        <p>
+            Esta es una aplicación para aprender las tablas de multiplicar, debes escribir el resultado en la casilla ubicada al lado derecho de cada multiplicación, si el resultado es correcto será resaltado en color verde, pero si el resultado es incorrecto será resaltado en color rojo. Usa los botones desordenar para cambiar el orden de las multiplicaciones y el botón ordenar para ordenar las multiplicaciones por número.
+        </p>
+        <p>
+            <small>This is an application to learn the multiplication tables. You must write the result in the box located to the right of each multiplication. If the result is correct, it will be highlighted in green, but if the result is incorrect, it will be highlighted in red. Use the shuffle button to change the order of the multiplications and the sort button to sort the multiplications by number.</small>
+        </p>
+    </div>
+
+    <div class="controls">
+        <button class="shuffle-btn" onclick="shuffleTables()">Desordenar<br><small>Shuffle</small></button>
+        <button class="sort-btn" onclick="sortTables()">Ordenar por número<br><small>Sort by number</small></button>
+    </div>
+
+    <div class="tables-grid">
+        <!-- Las tablas se generarán aquí con JavaScript -->
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        generateTables();
+    });
+
+    const tablesGrid = document.querySelector('.tables-grid');
+
+    function generateTables() {
+        tablesGrid.innerHTML = '';
+        for (let i = 1; i <= 12; i++) {
+            tablesGrid.innerHTML += generateTableHTML(i);
+        }
+        addInputListeners();
+    }
+
+    function generateTableHTML(tableNumber) {
+        let tableHTML = `
+            <div class="table-container" data-table-number="${tableNumber}">
+                <h2 class="table-title">Tabla del ${tableNumber}<br><small>Table of ${tableNumber}</small></h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Factor 1</th>
+                            <th></th>
+                            <th>Factor 2</th>
+                            <th>Resultado<br><small>Result</small></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+        `;
+        for (let j = 1; j <= 10; j++) {
+            const result = tableNumber * j;
+            tableHTML += `
+                <tr data-original-order="${j}">
+                    <td>${tableNumber}</td>
+                    <td>×</td>
+                    <td>${j}</td>
+                    <td>
+                        <input type="text" 
+                                class="result-input" 
+                                data-correct-answer="${result}"
+                                oninput="validateInput(this)"
+                                onkeypress="return isNumberKey(event)"
+                        >
+                    </td>
+                </tr>
+            `;
+        }
+        tableHTML += `
+                    </tbody>
+                </table>
+            </div>
+        `;
+        return tableHTML;
+    }
+
+    function validateInput(input) {
+        const correctAnswer = input.dataset.correctAnswer;
+        const userAnswer = input.value;
+        const row = input.closest('tr');
+        
+        if (userAnswer === '') {
+            row.classList.remove('correct', 'incorrect');
+        } else if (parseInt(userAnswer, 10) === parseInt(correctAnswer, 10)) {
+            row.classList.add('correct');
+            row.classList.remove('incorrect');
+        } else {
+            row.classList.add('incorrect');
+            row.classList.remove('correct');
+        }
+    }
+
+    function addInputListeners() {
+        document.querySelectorAll('.result-input').forEach(input => {
+            input.addEventListener('input', () => {
+                const correctAnswerLength = input.dataset.correctAnswer.length;
+                if (input.value.length > correctAnswerLength) {
+                    input.value = input.value.slice(0, correctAnswerLength);
+                }
+            });
+        });
+    }
+
+    function isNumberKey(evt) {
+        const charCode = (evt.which) ? evt.which : evt.keyCode;
+        return !(charCode > 31 && (charCode < 48 || charCode > 57));
+    }
+
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+    }
+
+    function shuffleTables() {
+        const allTableBodies = document.querySelectorAll('.tables-grid tbody');
+        allTableBodies.forEach(tbody => {
+            const rows = Array.from(tbody.querySelectorAll('tr'));
+            shuffleArray(rows);
+            tbody.innerHTML = '';
+            rows.forEach(row => tbody.appendChild(row));
+        });
+    }
+
+    function sortTables() {
+        const allTableBodies = document.querySelectorAll('.tables-grid tbody');
+        allTableBodies.forEach(tbody => {
+            const rows = Array.from(tbody.querySelectorAll('tr'));
+            rows.sort((a, b) => a.dataset.originalOrder - b.dataset.originalOrder);
+            tbody.innerHTML = '';
+            rows.forEach(row => tbody.appendChild(row));
+        });
+    }
+</script>
+
+</body>
+</html>
